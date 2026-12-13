@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="alloy" x2=".8" y2="1"><stop stop-color="#efffff"/><stop offset=".36" stop-color="#71899b"/><stop offset=".53" stop-color="#e2f4ff"/><stop offset=".8" stop-color="#596679"/><stop offset="1" stop-color="#c0ddf2"/></linearGradient>
+<g id="gem" stroke="#101f30" stroke-width="4" stroke-linejoin="round"><path d="M0 -29L26 0 0 29 -26 0Z" fill="currentColor"/><path d="M0 -24L-20 0 0 -6 20 0Z" fill="white" stroke="none" opacity=".8"/><path d="M0 24L-20 1 0 -4Z" fill="#071626" stroke="none" opacity=".41"/></g>
+</defs>
+<g stroke="#0d2331" stroke-width="6" stroke-linejoin="round">
+<path fill="url(#alloy)" fill-rule="evenodd" d="M128 7L248 224H8ZM128 83L74 184H182Z"/>
+<path fill="#283e50" d="M128 45V83L74 184 39 204Z M39 204L74 184H182L217 204Z"/>
+<path fill="#9db5c4" d="M128 45L217 204 182 184 128 83Z"/>
+<path fill="#54eada" d="M128 113L148 149 128 168 108 149Z"/>
+</g>
+<path d="M128 119V159L112 148Z" fill="#dcffff"/>
+<use href="#gem" x="128" y="40" color="#ff3745"/><use href="#gem" x="39" y="204" color="#3d9fff"/><use href="#gem" x="217" y="204" color="#5bf983"/>
+</svg>

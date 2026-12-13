@@ -1,0 +1,41 @@
+{
+  "name": "ark-toolbox",
+  "version": "0.4.1",
+  "description": "方舟生存进化 辅助工具箱 - 指令 / 染色预览 / 配方 / 存档快照",
+  "main": "main.js",
+  "author": "doro",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "test": "node --test test.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "resedit": "1.7.2"
+  },
+  "build": {
+    "appId": "com.doro.arktoolbox",
+    "productName": "ArkToolbox",
+    "asar": true,
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false,
+      "icon": "assets/ark.ico"
+    },
+    "portable": {
+      "artifactName": "ArkToolbox-${version}.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "afterPack": "./afterPack.js"
+  }
+}

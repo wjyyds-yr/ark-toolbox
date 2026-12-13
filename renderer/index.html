@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>方舟工具箱</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+<div class="brand"><img src="../assets/ark.png" width="42" alt=""><div>方舟工具箱<small>ARK TOOLBOX</small></div></div>
+<nav>
+<button data-page="paint" class="active"><img src="../assets/icons/palette.svg">染色预览</button>
+<button data-page="commands"><img src="../assets/icons/terminal.svg">指令速查</button>
+<button data-page="recipes"><img src="../assets/icons/cooking-pot.svg">食物配方</button>
+<button data-page="saves"><img src="../assets/icons/archive.svg">存档快照</button>
+</nav>
+<footer><div class="credit"><strong>友人工作室</strong><small id="version"></small></div><button id="server"><img src="../assets/icons/server.svg">RCON <span id="status">未配置</span></button></footer>
+</aside>
+<main>
+<section id="paint">
+<header><h1>染色预览</h1><select id="presets"><option>我的配色</option></select><button id="savePreset">保存方案</button><button id="dropPreset">删除方案</button><button id="clear">重置</button></header>
+<div class="studio">
+<article class="preview">
+<div class="row"><button id="choose">霸王龙 ▾</button><dialog id="animals"><header><h2>选择生物</h2><button id="closeAnimals">关闭</button></header><div class="row"><input id="species" placeholder="中文、英文、别名或游戏 ID"><button id="custom">使用输入名称</button></div><div id="animalList"></div></dialog><small id="modelStatus"></small><span id="angle"></span><button id="spin">自动旋转</button><button id="toggleView">染色参考图</button><button id="expand">放大预览</button><button id="resetView">视角复位</button></div>
+<div class="scene"><div id="strip"></div>
+<div class="viewport"><canvas hidden id="model" width="1024" height="512" aria-label="生物立体染色预览"></canvas></div></div>
+<div id="regions"></div></article>
+</div><article class="output"><div class="row"><b>染色指令</b><small id="amount"></small><pre id="lines"></pre><button class="primary" id="copy">复制整行</button><button id="execute" title="远程连接通常没有玩家准星，建议复制到游戏控制台">RCON 执行</button></div><small>请先瞄准恐龙，再将整行粘贴到游戏控制台。RCON 通常没有玩家准星。</small></article>
+<article class="palette"><div class="row"><h3>色板</h3><div id="sets"><button class="active" data-set="base">ASE 基础</button><button data-set="asa">ASA 扩展</button><button data-set="fav">★ 收藏</button></div>
+<select id="sort"><option>按编号</option><option>按色相</option></select><input id="findColor" placeholder="搜索颜色、ID 或 HEX"></div>
+<div id="colors"></div><div class="row"><span id="hint"></span><small>右键色块收藏 · 斜纹保留原色</small></div></article>
+</section>
+<section id="commands" hidden><header><h1>指令速查</h1><input placeholder="搜索指令、说明或物品"></header><div class="lookup"><div class="cats"></div><div class="results"></div></div></section>
+<section id="recipes" hidden><div class="recipeTop"><header><h1>食物配方</h1><input placeholder="搜索配方、英文名或材料"></header><div class="cats"></div><div class="columns"><span>配方名称</span><span>产出</span><span>材料与用量</span><span>制作设施</span></div></div><div class="results"></div></section>
+<section id="saves" hidden><header><h1>存档快照</h1><button id="refresh">刷新列表</button></header>
+<article><div class="row">存档目录<input readonly id="arkDir"><button data-pick="arkDir">选择目录</button></div><div class="row">快照目录<input readonly id="snapRoot"><button data-pick="snapRoot">选择目录</button><button id="open">打开</button></div>
+<p>回档前请执行 SaveWorld 并关闭服务器进程，避免文件被占用。回档前会自动备份当前存档。</p>
+<div class="row"><input id="note" placeholder="快照备注，如打火龙王前"><button class="primary" id="create">存个档</button></div></article><div id="snapshots"></div></section>
+</main>
+<dialog id="settings"><h2>RCON 设置</h2><p>请在 GameUserSettings.ini 中启用 RCONEnabled=True。仅在可信网络使用。</p>
+<label>服务器地址<input id="host"></label><label>端口<input type="number" id="port"></label><label>管理员密码<input type="password" id="password"></label>
+<pre id="echo">等待测试</pre><div class="row"><button id="test">保存并测试连接</button><button id="saveServer" class="primary">保存</button><button id="close">关闭</button></div></dialog>
+<dialog id="modal"><form method="dialog"><h2></h2><div id="fields"></div><div class="row"><button value="ok" class="primary">确定</button><button value="cancel" formnovalidate>取消</button></div></form></dialog>
+<div id="toast" hidden></div>
+<script src="data/colors.js"></script><script src="data/commands.js"></script><script src="data/recipes.js"></script><script src="data/animals.js"></script><script src="data/models.js"></script><script src="geometry.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
+
