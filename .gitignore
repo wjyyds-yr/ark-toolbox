@@ -13,3 +13,6 @@ species-images-*.zip
 *.tmp
 .DS_Store
 Thumbs.db
+
+# 本地一次性推送脚本
+push-to-github.bat
