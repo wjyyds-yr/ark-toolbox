@@ -1,5 +1,7 @@
 # 方舟工具箱 0.4.1
 
+**[点这里下载 ArkToolbox-0.4.1.exe](https://github.com/wjyyds-yr/ark-toolbox/releases/latest)** — 93MB，双击即用，免安装
+
 友人工作室
 
 适用于 Windows x64 的《方舟：生存进化》私服本地工具。直接双击 ArkToolbox-0.4.1.exe。未签名，配置和默认快照位于应用用户数据目录，移动程序不会迁移数据。
